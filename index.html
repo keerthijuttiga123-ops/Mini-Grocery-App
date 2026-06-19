@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery App</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
+        .app-frame { width: 375px; height: 812px; background-color: #ffffff; border-radius: 35px; border: 9px solid #111; box-shadow: 0 15px 35px rgba(0,0,0,0.2); position: relative; display: flex; flex-direction: column; overflow-y: auto; }
+        .app-frame::-webkit-scrollbar { width: 0px; }
+        .main-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 16px 10px 16px; background-color: #fff; }
+        .delivery-box { display: flex; align-items: center; gap: 8px; }
+        .loc-pin { color: #27ae60; background: #eaf7ee; padding: 8px; border-radius: 50%; font-size: 14px; }
+        .text-group { display: flex; flex-direction: column; }
+        .sub { font-size: 10px; color: #999; }
+        .main-loc { font-size: 13px; font-weight: 700; color: #2c3e50; }
+        .action-icons { display: flex; gap: 8px; }
+        .circle-btn { width: 35px; height: 35px; border-radius: 50%; border: 1px solid #eee; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .search-wrapper { position: relative; margin: 10px 16px; }
+        .search-wrapper input { width: 100%; padding: 12px 40px; background: #f5f6f7; border: none; border-radius: 12px; font-size: 14px; outline: none; }
+        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #999; }
+        .mic-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #27ae60; }
+        .discount-banner { background: linear-gradient(135deg, #19522d, #2ecc71); margin: 10px 16px; padding: 16px; border-radius: 16px; display: flex; color: white; justify-content: space-between; align-items: center; }
+        .banner-left h2 { font-size: 20px; margin: 6px 0 2px 0; font-weight: 800; }
+        .banner-left p { font-size: 12px; opacity: 0.9; }
+        .banner-right img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,0.3); }
+        .section-container { padding: 12px 16px; }
+        .section-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .section-title-row h3 { font-size: 15px; color: #111; font-weight: 700; }
+        .categories-list { display: flex; justify-content: space-between; }
+        .cat-pill { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+        .circle { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 2px solid transparent; }
+        .pink { background: #fff0f5; color: #ff69b4; }
+        .orange { background: #fff5eb; color: #ff8c00; }
+        .green { background: #eaf7ee; color: #27ae60; }
+        .purple { background: #f3efff; color: #8a2be2; }
+        .cat-pill.selected .circle { border-color: #27ae60; }
+        .cat-pill.selected span { color: #27ae60; font-weight: 700; }
+        .cat-pill span { font-size: 11px; color: #555; }
+        .products-grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 80px; }
+        .item-card { background: #ffffff; border: 1px solid #f0f0f0; border-radius: 16px; padding: 12px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-tag { position: absolute; top: 10px; left: 10px; background: #eaf7ee; color: #27ae60; font-size: 9px; font-weight: bold; padding: 2px 6px; border-radius: 6px; }
+        .card-img-container { height: 90px; display: flex; justify-content: center; align-items: center; margin: 12px 0 6px 0; }
+        .card-img-container img { max-height: 100%; max-width: 100%; object-fit: contain; }
+        .card-name { font-size: 12px; font-weight: 600; color: #333; margin-bottom: 6px; min-height: 32px; }
+        .card-bottom { display: flex; justify-content: space-between; align-items: center; }
+        .card-price { font-size: 14px; font-weight: 700; color: #111; }
+        .card-add-btn { background: #27ae60; color: white; border: none; width: 26px; height: 26px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .bottom-dock-bar { position: absolute; bottom: 0; left: 0; width: 100%; height: 65px; background: #ffffff; border-top: 1px solid #eee; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; }
+        .dock-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; color: #aaa; font-size: 16px; cursor: pointer; }
+        .dock-item span { font-size: 9px; }
+        .dock-item.active { color: #27ae60; }
+        .dock-center-btn { background: #27ae60; color: white; border: none; width: 44px; height: 44px; border-radius: 12px; margin-top: -22px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+    <div class="app-frame">
+        <header class="main-header">
+            <div class="delivery-box">
+                <i class="fa-solid fa-location-dot loc-pin"></i>
+                <div class="text-group">
+                    <span class="sub">Delivery to</span>
+                    <span class="main-loc">Mesa, New Jersey <i class="fa-solid fa-chevron-down"></i></span>
+                </div>
+            </div>
+        </header>
+
+        <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" placeholder="Search Grocery...">
+        </div>
+
+        <div class="discount-banner">
+            <div class="banner-left">
+                <h2>VEGETABLES</h2>
+                <p>Limited Time Offer</p>
+            </div>
+            <div class="banner-right">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=300" alt="Veggies">
+            </div>
+        </div>
+
+        <section class="section-container">
+            <div class="section-title-row">
+                <h3>Most Popular Category</h3>
+            </div>
+            <div class="categories-list">
+                <div class="cat-pill" id="cat-Drink" onclick="filterCategory('Drink')">
+                    <div class="circle pink"><i class="fa-solid fa-glass-water"></i></div>
+                    <span>Drink</span>
+                </div>
+                <div class="cat-pill" id="cat-Fruits" onclick="filterCategory('Fruits')">
+                    <div class="circle orange"><i class="fa-solid fa-apple-whole"></i></div>
+                    <span>Fruits</span>
+                </div>
+                <div class="cat-pill selected" id="cat-Vegetables" onclick="filterCategory('Vegetables')">
+                    <div class="circle green"><i class="fa-solid fa-carrot"></i></div>
+                    <span>Vegetables</span>
+                </div>
+                <div class="cat-pill" id="cat-Sweets" onclick="filterCategory('Sweets')">
+                    <div class="circle purple"><i class="fa-solid fa-cake-candles"></i></div>
+                    <span>Sweets</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="section-title-row">
+                <h3>Flash sales today</h3>
+            </div>
+            <div class="products-grid-layout" id="grid-container">
+                </div>
+        </section>
+
+        <nav class="bottom-dock-bar">
+            <button class="dock-item active"><i class="fa-solid fa-house"></i><span>Home</span></button>
+            <button class="dock-center-btn"><i class="fa-solid fa-expand"></i></button>
+            <button class="dock-item"><i class="fa-solid fa-basket-shopping"></i><span id="cart-counter">Cart(0)</span></button>
+        </nav>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

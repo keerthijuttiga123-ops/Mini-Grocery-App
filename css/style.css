@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery App</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-frame">
+        
+        <header class="main-header">
+            <div class="delivery-box">
+                <i class="fa-solid fa-location-dot loc-pin"></i>
+                <div class="text-group">
+                    <span class="sub">Delivery to</span>
+                    <span class="main-loc">Mesa, New Jersey <i class="fa-solid fa-chevron-down"></i></span>
+                </div>
+            </div>
+            <div class="action-icons">
+                <button class="circle-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="circle-btn alert">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="red-badge"></span>
+                </button>
+            </div>
+        </header>
+
+        <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" placeholder="Search Grocery...">
+            <i class="fa-solid fa-microphone mic-icon"></i>
+        </div>
+
+        <div class="discount-banner">
+            <div class="banner-left">
+                <span class="tag">15% Save</span>
+                <h2>VEGETABLES</h2>
+                <p>Limited Time Offer</p>
+                <span class="call-btn"><i class="fa-solid fa-phone"></i> 1800 000 6600</span>
+            </div>
+            <div class="banner-right">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=300&auto=format&fit=crop&q=60" alt="Veggies">
+            </div>
+        </div>
+
+        <section class="section-container">
+            <div class="section-title-row">
+                <h3>Most Popular Category</h3>
+                <span class="dots">•••</span>
+            </div>
+            <div class="categories-list">
+                <div class="cat-pill" id="cat-Drink" onclick="filterCategory('Drink')">
+                    <div class="circle pink"><i class="fa-solid fa-glass-water"></i></div>
+                    <span>Drink</span>
+                </div>
+                <div class="cat-pill" id="cat-Fruits" onclick="filterCategory('Fruits')">
+                    <div class="circle orange"><i class="fa-solid fa-apple-whole"></i></div>
+                    <span>Fruits</span>
+                </div>
+                <div class="cat-pill selected" id="cat-Vegetables" onclick="filterCategory('Vegetables')">
+                    <div class="circle green"><i class="fa-solid fa-carrot"></i></div>
+                    <span>Vegetables</span>
+                </div>
+                <div class="cat-pill" id="cat-Sweets" onclick="filterCategory('Sweets')">
+                    <div class="circle purple"><i class="fa-solid fa-cake-candles"></i></div>
+                    <span>Sweets</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <div class="section-title-row">
+                <h3>Flash sales today</h3>
+                <span class="dots">•••</span>
+            </div>
+            <div class="products-grid-layout" id="grid-container">
+                </div>
+        </section>
+
+        <nav class="bottom-dock-bar">
+            <button class="dock-item active"><i class="fa-solid fa-house"></i><span>Home</span></button>
+            <button class="dock-item"><i class="fa-solid fa-store"></i><span>Grocery</span></button>
+            <button class="dock-center-btn"><i class="fa-solid fa-expand"></i></button>
+            <button class="dock-item"><i class="fa-solid fa-basket-shopping"></i><span id="cart-counter">Cart(0)</span></button>
+            <button class="dock-item"><i class="fa-regular fa-user"></i><span>Profile</span></button>
+        </nav>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
